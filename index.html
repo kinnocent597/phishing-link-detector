@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phishing Link &amp; Lookalike Domain Detector</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="eyebrow">Local URL &amp; Smishing Inspector</div>
+      <h1>Phishing Link &amp; Lookalike Domain Detector</h1>
+      <p class="subtitle">
+        Paste a suspicious link or an entire SMS/chat message to extract links, inspect domains, and spot smishing lures locally.
+      </p>
+    </header>
+
+    <form id="scan-form" class="scan-form-stacked">
+      <label for="url-input" class="sr-only">URL or SMS message to inspect</label>
+      <textarea
+        id="url-input"
+        rows="3"
+        placeholder="Paste a URL (https://example.com/login) or full SMS text (e.g., Good news: Your shipment... Settle R34.58 https://qrsu.io/5ArDO)..."
+        autocomplete="off"
+        spellcheck="false"
+        required
+      ></textarea>
+
+      <div class="form-actions">
+        <button type="button" id="clear-btn" class="secondary-btn" title="Clear input">Clear</button>
+        <button type="submit" id="scan-btn">Scan Message / Link</button>
+      </div>
+    </form>
+
+    <div class="presets">
+      <span class="presets-label">Try a sample:</span>
+      <button type="button" class="chip" data-url="https://github.com/login">Safe Link</button>
+      <button type="button" class="chip" data-url="https://capitec-verify-login.co.za/account">Bank Combosquat</button>
+      <button type="button" class="chip" data-url="https://paypal.com.security-update-check.net/signin">Subdomain Spoof</button>
+      <button type="button" class="chip" data-url="https://xn--pple-43d.com">Punycode Homoglyph</button>
+      <button type="button" class="chip" data-url="Good news: Your shipment has been schedule for delivery. Settle R34.58 https://qrsu.io/5ArDO &amp; look out for: THE COURIER GUY.">Courier Smishing SMS</button>
+    </div>
+
+    <section id="result" class="result hidden" aria-live="polite">
+      <div class="result-header">
+        <span id="risk-badge" class="badge">Pending</span>
+        <span id="risk-score" class="score">Score: 0/100</span>
+      </div>
+
+      <div class="meter-track">
+        <div id="risk-meter-fill" class="meter-fill"></div>
+      </div>
+
+      <div id="anatomy-grid" class="anatomy-grid">
+        <div class="anatomy-card">
+          <span class="anatomy-label">Protocol</span>
+          <strong id="anatomy-protocol" class="anatomy-value">-</strong>
+        </div>
+        <div class="anatomy-card">
+          <span class="anatomy-label">Subdomain</span>
+          <strong id="anatomy-subdomain" class="anatomy-value">-</strong>
+        </div>
+        <div class="anatomy-card highlight-card">
+          <span class="anatomy-label">True Core Domain</span>
+          <strong id="anatomy-core" class="anatomy-value">-</strong>
+        </div>
+        <div class="anatomy-card">
+          <span class="anatomy-label">Path &amp; Query</span>
+          <strong id="anatomy-path" class="anatomy-value">-</strong>
+        </div>
+      </div>
+
+      <h2 class="section-heading">Detection Signals</h2>
+      <ul id="findings-list" class="findings-list"></ul>
+    </section>
+
+    <section id="history-section" class="history-section hidden">
+      <div class="history-header">
+        <h2>Recent Scans</h2>
+        <button type="button" id="clear-history-btn" class="text-btn">Clear History</button>
+      </div>
+      <ul id="history-list" class="history-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
